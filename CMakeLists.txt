@@ -33,7 +33,6 @@ pico_sdk_init()
 
 # add cpp files
 add_executable(${PROJECT_NAME}
-    src/buzzer.cpp
     src/encoder.cpp
     src/gpio_irq.cpp
     src/h_bridge.cpp
@@ -45,7 +44,6 @@ add_executable(${PROJECT_NAME}
     src/speed_control.cpp
     src/utils.cpp
     src/tcp.cpp
-    src/track_sensor.cpp
 )
 
 # needed for serial USB communication
