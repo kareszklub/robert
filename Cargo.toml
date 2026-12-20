@@ -1,0 +1,57 @@
+[package]
+name = "robert"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+bench = false
+name = "robert"
+path = "src/main.rs"
+test = false
+
+[dependencies]
+# embassy core
+embassy-executor = "0.10.0"
+embassy-futures = "0.1.2"
+embassy-rp = {
+  version = "0.10.0",
+  features = [
+    "binary-info",
+    "critical-section-impl",
+    "executor-thread",
+    "rp235xa",
+    "time-driver",
+  ]
+}
+embassy-sync = "0.9.0"
+embassy-time = "0.5.2"
+
+# logging over USB
+embassy-usb-logger = "0.6.0"
+log = "0.4"
+
+# driver glue
+embassy-embedded-hal = "0.6.0"
+embedded-hal = "1.0"
+embedded-hal-async = "1.0"
+fixed = "1.23"
+static_cell = "2.1"
+
+# runtime / panic
+cortex-m = "0.7.6"
+cortex-m-rt = "0.7.0"
+panic-probe = "1.0.0"
+
+# networking
+# cyw43 = "0.7.0"             # also needed for the onboard LED on the 2W
+# cyw43-pio = "0.10.0"
+# embassy-net = { version = "0.9.1", features = ["tcp", "udp", "dhcpv4", "dns", "medium-ethernet"] }
+# embedded-io-async = "0.7.0"
+# heapless = "0.9"
+
+[profile.dev]
+opt-level = 2  # opt-level 0 is often too big/slow on an MCU
+
+[profile.release]
+opt-level = 2
+debug = 2
